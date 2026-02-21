@@ -1,0 +1,243 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 18px;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #00ff00;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #a0a0a0;
+  --accent: #00ffff;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #00ff00;
+  --input: #1a1a1a;
+  --input-background: #1a1a1a;
+  --switch-background: #334155;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #00ff00;
+  --chart-1: #00ff00;
+  --chart-2: #00ffff;
+  --chart-3: #ff00ff;
+  --chart-4: #ffff00;
+  --chart-5: #ff0000;
+  --radius: 0rem;
+  --sidebar: #000000;
+  --sidebar-foreground: #00ff00;
+  --sidebar-primary: #00ff00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #00ffff;
+  --sidebar-border: #00ff00;
+  --sidebar-ring: #00ff00;
+}
+
+.dark {
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #00ff00;
+  --primary-foreground: #000000;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #ffffff;
+  --muted: #1a1a1a;
+  --muted-foreground: #a0a0a0;
+  --accent: #00ffff;
+  --accent-foreground: #000000;
+  --destructive: #ff0000;
+  --destructive-foreground: #ffffff;
+  --border: #00ff00;
+  --input: #1a1a1a;
+  --ring: #00ff00;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #00ff00;
+  --chart-2: #00ffff;
+  --chart-3: #ff00ff;
+  --chart-4: #ffff00;
+  --chart-5: #ff0000;
+  --sidebar: #000000;
+  --sidebar-foreground: #00ff00;
+  --sidebar-primary: #00ff00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #00ffff;
+  --sidebar-border: #00ff00;
+  --sidebar-ring: #00ff00;
+}
+
+@theme inline {
+  --color-background: #000000;
+  --color-foreground: #ffffff;
+  --color-card: #0a0a0a;
+  --color-card-foreground: #ffffff;
+  --color-popover: #0a0a0a;
+  --color-popover-foreground: #ffffff;
+  --color-primary: #00ff00;
+  --color-primary-foreground: #000000;
+  --color-secondary: #1a1a1a;
+  --color-secondary-foreground: #ffffff;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #a0a0a0;
+  --color-accent: #00ffff;
+  --color-accent-foreground: #000000;
+  --color-destructive: #ff0000;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #00ff00;
+  --color-input: #1a1a1a;
+  --color-input-background: #000000;
+  --color-switch-background: #334155;
+  --color-ring: #00ff00;
+  --color-chart-1: #00ff00;
+  --color-chart-2: #00ffff;
+  --color-chart-3: #ff00ff;
+  --color-chart-4: #ffff00;
+  --color-chart-5: #ff0000;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --color-sidebar: #000000;
+  --color-sidebar-foreground: #00ff00;
+  --color-sidebar-primary: #00ff00;
+  --color-sidebar-primary-foreground: #000000;
+  --color-sidebar-accent: #1a1a1a;
+  --color-sidebar-accent-foreground: #00ffff;
+  --color-sidebar-border: #00ff00;
+  --color-sidebar-ring: #00ff00;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--font-size);
+    background-color: #000000;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #root {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #00ff0066;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00ff00aa;
+  }
+
+  /* Typography defaults — overridden by Tailwind utilities */
+  h1 {
+    font-size: 1.925rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  h4 {
+    font-size: 1.17rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: #ffffff;
+  }
+
+  label {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  button {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 1.1rem;
+    font-weight: var(--font-weight-normal);
+    line-height: 1.4;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  span {
+    color: inherit;
+  }
+}
+
+/* Bump up small Tailwind text utilities so nothing is too tiny */
+@layer utilities {
+  .text-xs {
+    font-size: 0.963rem;
+    line-height: 1.375rem;
+  }
+  .text-sm {
+    font-size: 1.1rem;
+    line-height: 1.65rem;
+  }
+}
