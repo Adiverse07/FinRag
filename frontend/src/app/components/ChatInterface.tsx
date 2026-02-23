@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Textarea } from './ui/textarea';
+import { queryChat } from '../services/rag';
 
 interface Message {
   id: string;
@@ -13,31 +14,10 @@ interface Message {
 }
 
 const suggestedQueries = [
-  "What were the key financial highlights in Q4 2025?",
-  "Compare revenue growth across tech sector companies",
-  "Analyze risk factors mentioned in recent reports",
-  "What is the current P/E ratio trend for AAPL?",
-];
-
-const mockResponses = [
-  {
-    content: "Based on the Q4 2025 Earnings Report, the company's revenue increased by 23% year-over-year to $8.2B, driven primarily by strong performance in the cloud computing division (+35% YoY). Key highlights include:\n\n• Operating margin expanded to 28.5% (from 24.1% in Q4 2024)\n• Free cash flow reached $2.1B, up 41% YoY\n• Cloud ARR (Annual Recurring Revenue) hit $3.8B\n• Customer acquisition cost decreased by 18%\n\nReal-time market data shows the stock is currently trading at $342.50 (+2.3% today). The market has responded positively to these results with analyst price targets ranging from $380-420.",
-    citations: [
-      { doc: 'Q4-2025-Earnings-Report.pdf', page: 3 },
-      { doc: 'Q4-2025-Earnings-Report.pdf', page: 12 },
-      { doc: 'Q4-2025-Earnings-Report.pdf', page: 18 },
-    ],
-    metrics: { confidence: 0.94, sources: 5 }
-  },
-  {
-    content: "The tech sector analysis indicates a strong bullish trend with AI and cloud infrastructure companies leading growth:\n\n**Sector Performance:**\n• NASDAQ Composite: +15.2% YTD\n• Tech sector P/E ratio: 28.3x (vs historical avg of 24.5x)\n• Institutional ownership: 72% (↑ from 68% last quarter)\n\n**Key Growth Drivers:**\n1. Enterprise AI adoption accelerating 45% faster than predicted\n2. Cloud migration continuing with 62% of workloads now cloud-based\n3. Cybersecurity spend increasing 31% annually\n\n**Risk Factors:**\n⚠️ Interest rate sensitivity remains elevated\n⚠️ Regulatory scrutiny on big tech intensifying\n\nCurrent VIX at 18.4 suggests moderate risk appetite is appropriate for sector rotation strategies.",
-    citations: [
-      { doc: 'Market-Analysis-Tech-Sector.pdf', page: 7 },
-      { doc: 'Market-Analysis-Tech-Sector.pdf', page: 15 },
-      { doc: 'Investment-Strategy-2026.pdf', page: 4 },
-    ],
-    metrics: { confidence: 0.89, sources: 7 }
-  },
+  "Summarize the key financial highlights from the uploaded report",
+  "What are the main risk factors mentioned in the filing?",
+  "What was the total revenue and how did it compare year-over-year?",
+  "What is the current stock price of AAPL?",
 ];
 
 export function ChatInterface() {
@@ -60,9 +40,9 @@ export function ChatInterface() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSend = (query?: string) => {
+  const handleSend = async (query?: string) => {
     const messageText = query || input;
-    if (!messageText.trim()) return;
+    if (!messageText.trim() || isTyping) return;
 
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -70,22 +50,30 @@ export function ChatInterface() {
       content: messageText,
     };
 
-    setMessages([...messages, userMessage]);
+    setMessages(prev => [...prev, userMessage]);
     setInput('');
     setIsTyping(true);
 
-    setTimeout(() => {
-      const randomResponse = mockResponses[Math.floor(Math.random() * mockResponses.length)];
+    try {
+      const response = await queryChat(messageText);
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: randomResponse.content,
-        citations: randomResponse.citations,
-        metrics: randomResponse.metrics,
+        content: response.content,
+        citations: response.citations,
+        metrics: response.metrics,
       };
       setMessages(prev => [...prev, assistantMessage]);
+    } catch (err) {
+      const errorMessage: Message = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: `Error: ${err instanceof Error ? err.message : 'Failed to get response. Make sure the backend is running (uvicorn main:app --reload) and Ollama is serving (ollama serve).'}`,
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
       setIsTyping(false);
-    }, 2000);
+    }
   };
 
   return (

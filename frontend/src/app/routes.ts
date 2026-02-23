@@ -1,12 +1,11 @@
 import { createBrowserRouter, redirect } from 'react-router';
 import RootLayout from './RootLayout';
 import HomePage from './pages/HomePage';
-import PortfolioPage from './pages/PortfolioPage';
+// Portfolio removed from MVP
 import DocumentsPage from './pages/DocumentsPage';
 import AnalysisPage from './pages/AnalysisPage';
 import MarketPage from './pages/MarketPage';
-import InsightsPage from './pages/InsightsPage';
-import WatchlistPage from './pages/WatchlistPage';
+// Insights & Watchlist removed from MVP
 import ScreenerPage from './pages/ScreenerPage';
 import ComparePage from './pages/ComparePage';
 import AlertsPage from './pages/AlertsPage';
@@ -28,11 +27,11 @@ export const router = createBrowserRouter([
       },
       {
         path: 'portfolio',
-        Component: PortfolioPage,
+        loader: () => redirect('/'),
       },
       {
         path: 'holdings',
-        loader: () => redirect('/portfolio'),
+        loader: () => redirect('/'),
       },
       {
         path: 'documents',
@@ -72,19 +71,19 @@ export const router = createBrowserRouter([
       },
       {
         path: 'insights',
-        Component: InsightsPage,
+        loader: () => redirect('/'),
       },
       {
         path: 'analytics',
-        loader: () => redirect('/insights'),
+        loader: () => redirect('/'),
       },
       {
         path: 'watchlist',
-        Component: WatchlistPage,
+        loader: () => redirect('/market'),
       },
       {
         path: 'watch',
-        loader: () => redirect('/watchlist'),
+        loader: () => redirect('/market'),
       },
       {
         path: 'screener',
